@@ -4,7 +4,6 @@ import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
 import { MongoClient, Db } from 'mongodb';
-import { createServer as createViteServer } from 'vite';
 import { INITIAL_NEWS } from './src/data/initialNews.js';
 import { NewsItem } from './src/types.js';
 
@@ -1093,13 +1092,19 @@ Cevabını SADECE aşağıdaki JSON formatında ver (Markdown tırnakları eklem
   });
 
   // Vite middleware setup
-  if (process.env.NODE_ENV !== 'production') {
-    createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
-    }).then((vite) => {
-      app.use(vite.middlewares);
-    });
+  if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
+    import('vite')
+      .then(({ createServer: createViteServer }) => {
+        createViteServer({
+          server: { middlewareMode: true },
+          appType: 'spa',
+        }).then((vite) => {
+          app.use(vite.middlewares);
+        });
+      })
+      .catch((err) => {
+        console.warn('Vite dev server skipped:', err?.message);
+      });
   } else if (!process.env.VERCEL) {
     const distPath = path.join(process.cwd(), 'dist');
     app.use(express.static(distPath));

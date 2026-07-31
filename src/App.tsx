@@ -26,19 +26,26 @@ export default function App() {
     }
   });
 
-  // Check URL path or hash for /adm!n route
+  // Check URL path, hash, or query for /adm!n route
   useEffect(() => {
     const checkPath = () => {
-      const path = window.location.pathname.toLowerCase();
-      const hash = window.location.hash.toLowerCase();
-      const search = window.location.search.toLowerCase();
-      if (
-        path.includes('adm') ||
-        hash.includes('admin') ||
-        hash.includes('adm!n') ||
-        search.includes('admin=true')
-      ) {
-        setIsAdminOpen(true);
+      try {
+        const path = decodeURIComponent(window.location.pathname.toLowerCase());
+        const hash = decodeURIComponent(window.location.hash.toLowerCase());
+        const search = decodeURIComponent(window.location.search.toLowerCase());
+        if (
+          path.includes('adm') ||
+          hash.includes('admin') ||
+          hash.includes('adm!n') ||
+          search.includes('admin=true')
+        ) {
+          setIsAdminOpen(true);
+        }
+      } catch (e) {
+        // Fallback for malformed URIs
+        if (window.location.href.toLowerCase().includes('adm')) {
+          setIsAdminOpen(true);
+        }
       }
     };
     checkPath();
