@@ -1,0 +1,6 @@
+{
+  "name": "Habertion - Güncel Haber Portalı",
+  "description": "Anlık gündem, son dakika gelişmeleri ve canlı haber portalı",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

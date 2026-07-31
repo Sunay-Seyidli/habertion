@@ -1,0 +1,61 @@
+{
+  "short_name": "Habertion",
+  "name": "Habertion - Türkiye ve Dünya Haberleri",
+  "description": "Anlık gündem, son dakika gelişmeleri ve canlı haber portalı",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#0f172a",
+  "theme_color": "#dc2626",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "categories": ["news", "magazines", "politics"],
+  "shortcuts": [
+    {
+      "name": "Son Dakika",
+      "short_name": "Son Dakika",
+      "description": "En yeni son dakika haberleri",
+      "url": "/?category=Son%20Dakika",
+      "icons": [{ "src": "/favicon.svg", "sizes": "96x96" }]
+    },
+    {
+      "name": "Gündem",
+      "short_name": "Gündem",
+      "description": "Türkiye gündemi ve haberler",
+      "url": "/?category=G%C3%BCndem",
+      "icons": [{ "src": "/favicon.svg", "sizes": "96x96" }]
+    },
+    {
+      "name": "Teknoloji",
+      "short_name": "Teknoloji",
+      "description": "Teknoloji ve bilim haberleri",
+      "url": "/?category=Teknoloji",
+      "icons": [{ "src": "/favicon.svg", "sizes": "96x96" }]
+    },
+    {
+      "name": "Ekonomi",
+      "short_name": "Ekonomi",
+      "description": "Piyasalar ve ekonomi haberleri",
+      "url": "/?category=Ekonomi",
+      "icons": [{ "src": "/favicon.svg", "sizes": "96x96" }]
+    }
+  ]
+}

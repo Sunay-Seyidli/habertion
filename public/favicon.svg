@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#b91c1c" />
+    </linearGradient>
+  </defs>
+  <!-- Background Rect -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
+  <!-- Subtle border -->
+  <rect x="8" y="8" width="496" height="496" rx="104" fill="none" stroke="#ef4444" stroke-opacity="0.3" stroke-width="8" />
+  
+  <!-- "H" Letter Design -->
+  <path d="M 140 120 L 200 120 L 200 220 L 312 220 L 312 120 L 372 120 L 372 392 L 312 392 L 312 280 L 200 280 L 200 392 L 140 392 Z" fill="#ffffff" />
+  
+  <!-- Live Signal Red Dot on top right -->
+  <circle cx="372" cy="120" r="28" fill="url(#accentGrad)" stroke="#0f172a" stroke-width="8" />
+  <!-- Live Dot Ripple -->
+  <circle cx="372" cy="120" r="16" fill="#ffffff" />
+</svg>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <title>Habertion - Türkiye ve Dünya Son Dakika Haber Portalı</title>
+    
+    <!-- Primary SEO Meta Tags -->
+    <meta name="title" content="Habertion - Türkiye ve Dünya Son Dakika Haber Portalı" />
+    <meta name="description" content="Habertion: Türkiye ve dünyadan en güncel, tarafsız, son dakika gelişmeleri, teknoloji, ekonomi, gündem ve spor haberleri canlı yayın akışı." />
+    <meta name="keywords" content="habertion, haber, son dakika, güncel haberler, türkiye haberleri, teknoloji, ekonomi, gündem, spor" />
+    <meta name="author" content="Habertion Medya" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+
+    <!-- PWA & Mobile Capabilities -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#dc2626" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Habertion" />
+    <meta name="application-name" content="Habertion" />
+    <meta name="msapplication-TileColor" content="#0f172a" />
+
+    <!-- Favicon & Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- Open Graph / Facebook / WhatsApp / Telegram Social Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://habertion.com/" />
+    <meta property="og:site_name" content="Habertion" />
+    <meta property="og:title" content="Habertion - Son Dakika Türkiye ve Dünya Haberleri" />
+    <meta property="og:description" content="Anlık son dakika gelişmeleri, canlı haber akışı, teknoloji, ekonomi ve güncel analizler Habertion'da." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=1200&q=80" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="tr_TR" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@habertion" />
+    <meta name="twitter:creator" content="@habertion" />
+    <meta name="twitter:title" content="Habertion - Canlı Haber Akışı ve Son Dakika" />
+    <meta name="twitter:description" content="Anlık güncel haberler, teknoloji, ekonomi ve dünya gündemi." />
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=1200&q=80" />
+
+    <!-- Google Sitelinks & SearchBox Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "NewsMediaOrganization",
+      "name": "Habertion",
+      "url": "https://habertion.com/",
+      "logo": "https://habertion.com/favicon.svg",
+      "sameAs": [
+        "https://twitter.com/habertion",
+        "https://facebook.com/habertion",
+        "https://instagram.com/habertion"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Habertion",
+      "url": "https://habertion.com/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://habertion.com/?search={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SiteNavigationElement",
+      "name": [
+        "Gündem",
+        "Teknoloji",
+        "Ekonomi",
+        "Son Dakika",
+        "Spor",
+        "Dünya"
+      ],
+      "url": [
+        "https://habertion.com/?category=G%C3%BCndem",
+        "https://habertion.com/?category=Teknoloji",
+        "https://habertion.com/?category=Ekonomi",
+        "https://habertion.com/?category=Son%20Dakika",
+        "https://habertion.com/?category=Spor",
+        "https://habertion.com/?category=D%C3%BCnya"
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+
+    <!-- Register PWA Service Worker -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>
+
