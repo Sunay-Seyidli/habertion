@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { NewsItem, CategoryType } from './types';
+import { INITIAL_NEWS } from './data/initialNews';
 import { Navbar } from './components/Navbar';
 import { BreakingTicker } from './components/BreakingTicker';
 import { HeroFeatured } from './components/HeroFeatured';
@@ -30,26 +31,43 @@ export default function App() {
     const checkPath = () => {
       const path = window.location.pathname.toLowerCase();
       const hash = window.location.hash.toLowerCase();
-      if (path.includes('adm') || hash.includes('admin')) {
+      const search = window.location.search.toLowerCase();
+      if (
+        path.includes('adm') ||
+        hash.includes('admin') ||
+        hash.includes('adm!n') ||
+        search.includes('admin=true')
+      ) {
         setIsAdminOpen(true);
       }
     };
     checkPath();
     window.addEventListener('hashchange', checkPath);
-    return () => window.removeEventListener('hashchange', checkPath);
+    window.addEventListener('popstate', checkPath);
+    return () => {
+      window.removeEventListener('hashchange', checkPath);
+      window.removeEventListener('popstate', checkPath);
+    };
   }, []);
 
-  // Fetch all news from server
+  // Fetch all news from server with guaranteed client-side fallback
   const fetchNews = async () => {
     setIsLoading(true);
     try {
       const res = await fetch('/api/news');
       if (res.ok) {
         const data = await res.json();
-        setNewsItems(data);
+        if (Array.isArray(data) && data.length > 0) {
+          setNewsItems(data);
+        } else {
+          setNewsItems(INITIAL_NEWS);
+        }
+      } else {
+        setNewsItems(INITIAL_NEWS);
       }
     } catch (err) {
-      console.error('Failed to fetch news:', err);
+      console.warn('Sunucu API erişilemedi, varsayılan haber veritabanı gösteriliyor:', err);
+      setNewsItems(INITIAL_NEWS);
     } finally {
       setIsLoading(false);
     }

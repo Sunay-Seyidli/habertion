@@ -565,28 +565,27 @@ async function fetchRealTurkishRSSNews(
   return { news: results.slice(0, count), logs };
 }
 
-async function startServer() {
-  // Attempt MongoDB connection on launch
-  initMongoDB();
+// Initialize Express App & MongoDB
+export const app = express();
+app.use(express.json({ limit: '10mb' }));
 
-  const app = express();
-  app.use(express.json({ limit: '10mb' }));
+initMongoDB();
 
-  // Gemini AI Client helper
-  function getGeminiClient() {
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
-      throw new Error('GEMINI_API_KEY ortam değişkeni bulunamadı.');
-    }
-    return new GoogleGenAI({
-      apiKey,
-      httpOptions: {
-        headers: {
-          'User-Agent': 'aistudio-build',
-        },
-      },
-    });
+// Gemini AI Client helper
+function getGeminiClient() {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error('GEMINI_API_KEY ortam değişkeni bulunamadı.');
   }
+  return new GoogleGenAI({
+    apiKey,
+    httpOptions: {
+      headers: {
+        'User-Agent': 'aistudio-build',
+      },
+    },
+  });
+}
 
   const ADMIN_SECRET_TOKEN =
     'token_adm_' +
@@ -1095,12 +1094,13 @@ Cevabını SADECE aşağıdaki JSON formatında ver (Markdown tırnakları eklem
 
   // Vite middleware setup
   if (process.env.NODE_ENV !== 'production') {
-    const vite = await createViteServer({
+    createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
+    }).then((vite) => {
+      app.use(vite.middlewares);
     });
-    app.use(vite.middlewares);
-  } else {
+  } else if (!process.env.VERCEL) {
     const distPath = path.join(process.cwd(), 'dist');
     app.use(express.static(distPath));
     app.get('*', (req, res) => {
@@ -1108,9 +1108,10 @@ Cevabını SADECE aşağıdaki JSON formatında ver (Markdown tırnakları eklem
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`🚀 Haber Portalı sunucusu http://0.0.0.0:${PORT} adresinde aktif.`);
-  });
-}
+  if (!process.env.VERCEL) {
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`🚀 Haber Portalı sunucusu http://0.0.0.0:${PORT} adresinde aktif.`);
+    });
+  }
 
-startServer();
+  export default app;
